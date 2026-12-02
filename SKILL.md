@@ -224,6 +224,11 @@ python <skill>/scripts/model_build.py spec.yaml -o Model.xlsx --recalc   # build
 python <skill>/scripts/recalc.py Model.xlsx                              # recalculate any workbook headless
 ```
 
+Model to slides: `scripts/model_slides.py` builds the football field, DCF summary, sensitivity tables,
+trading comps and accretion / dilution slides straight from a model, so a slide never disagrees with the
+model (`ModelData('Model.xlsx')`, then `football_field_slide(d, m)`, `dcf_slide(d, m)`, `sensitivity_slide(d, m)`,
+`comps_slide(d, m)`, `accretion_slide(d, m)`). Write your own `takeaway=` when you have a sharper so-what.
+
 Copy an example spec and replace every number with sourced data; never invent historicals. Put the
 source of each assumption in its `note` (it lands in the notes column).
 

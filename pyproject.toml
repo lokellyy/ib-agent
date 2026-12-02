@@ -46,6 +46,7 @@ py-modules = [
     "model_deals",
     "recalc",
     "check_model",
+    "model_slides",
 ]
 
 [tool.pytest.ini_options]
