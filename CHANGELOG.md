@@ -1,6 +1,49 @@
 # Changelog
 
-## v1.1 — 2026-09-25: denser, closer to the real SIBC decks
+## v1.2 (2026-12-02): models, and slides built from them
+
+The skill is now `ib-slides`, a general investment banking agent for both decks and models. SIBC is
+one style profile.
+
+### Rename and style profiles
+- Skill renamed to `ib-slides`; `sibc_build.py` is now `ib_build.py`, with a `sibc_build.py` shim so
+  old build scripts still work.
+- `references/house-style.md` holds the shared rules. SIBC template details moved, word for word, to
+  `references/styles/sibc.md`. No measured rule changed.
+- New `references/styles/generic-ib.md` and a generic bank template (`assets/templates/generic-ib.pptx`,
+  built by `scripts/make_generic_template.py`) for decks with no firm template.
+
+### Models
+- `model_build.py` builds a full model from a YAML (or JSON) spec in the architecture of the real SIBC
+  models: Master with a case switch, three statements, revenue / NWC / PP&E / equity / debt schedules,
+  WACC, DCF with closed-form sensitivity tables, comps, precedents, LBO, sum of the parts, football
+  field, and for deals: synergies, accretion / dilution, financing case switch, sources and uses,
+  ownership, leverage and ROIC.
+- Every rule in `references/models/lessons.md` is built in: color code assigned from each formula, no
+  hard-codes in formulas, EDATE dates, tax on pre-tax income, inventory and payables days on COGS,
+  checks summed on Master, a notes column, terminal value share flagged, football field ranges taken
+  from the sensitivities.
+- `recalc.py` recalculates any workbook with LibreOffice headless (two passes for the circular debt
+  schedule) and lists formula errors. Example models in `models/generated/` recalculate with zero
+  errors and every check at zero.
+- `check_model.py` checks any model against the lessons. On the three SIBC examples it finds the
+  documented mistakes (`=-F22*(0.21)`, "Syndergies", "Lont-Term Debt", `=G30+365`).
+
+### Slides
+- `model_slides.py`: football field, DCF, sensitivity, comps, precedents, sum of the parts, sources
+  and uses, and accretion / dilution slides read straight from a model.
+- New `Deck` methods: `sensitivity_table`, `sources_uses`, `ownership`, `precedents_table`,
+  `sotp_bridge`.
+- Table cells keep their font size when empty (padding rows no longer grow) and bold numbers
+  right-align. Text is measured with Arial where Liberation Sans is missing (macOS, Windows).
+
+### Install and test
+- `pyproject.toml` (flat modules from `scripts/`, command-line tools such as `ib-build-model`,
+  `ib-check-model`, `ib-recalc`), `requirements.txt`, and GitHub Actions running the tests.
+- Tests build every slide type into the generic template, so they run without the private decks.
+  `check_deck.check()` now returns issues for use in code.
+
+## v1.1 (2026-09-25): denser, closer to the real SIBC decks
 
 Driven by five real SIBC decks now kept in `references/decks/` (favorites: Crocadialed, Deck_vFF)
 and by rendering test slides through PowerPoint for Mac.

@@ -222,7 +222,11 @@ a target, synergies, accretion / dilution, sources and uses, pro forma ownership
 ```bash
 python <skill>/scripts/model_build.py spec.yaml -o Model.xlsx --recalc   # builds, recalculates, lists errors
 python <skill>/scripts/recalc.py Model.xlsx                              # recalculate any workbook headless
+python <skill>/scripts/check_model.py Model.xlsx --recalc                # color code, hard-codes, checks, typos
 ```
+
+Run `check_model.py` on every model before handing it over, including models the user gives you to
+review, and fix what it flags.
 
 Model to slides: `scripts/model_slides.py` builds the football field, DCF summary, sensitivity tables,
 trading comps and accretion / dilution slides straight from a model, so a slide never disagrees with the
