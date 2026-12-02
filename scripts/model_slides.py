@@ -327,13 +327,15 @@ def sensitivity_slide(d, m, title='DCF Sensitivity Analysis', takeaway=None, sou
     (x1, w1), (x2, w2) = d.cols(2)
     for (x, w), hdr, body, head, fmt in (((x1, w1), hg, bg, 'Perpetuity Growth Method: WACC vs. PGR ($)', '0.00%'),
                                          ((x2, w2), hx, bx, 'Exit Multiple Method: WACC vs. EV / EBITDA ($)', MULT)):
-        rows = [[f'**{fmt_value(r[0], "0.00%")}**'] + [fmt_value(v, USD) for v in r[1:]] for r in body]
-        ups = [[f'**{fmt_value(r[0], "0.00%")}**'] + [fmt_value(v / m.price - 1, PCT) for v in r[1:]] for r in body]
-        d.stack(s, x, w, [dict(header=head, table=dict(header=['WACC'] + [fmt_value(h, fmt) for h in hdr], rows=rows,
-                                                       col_widths=[0.85] + [(w - 0.85) / 5] * 5), flex=1),
-                          dict(header='Upside / (Downside) to Current Price', table=dict(
-                              header=['WACC'] + [fmt_value(h, fmt) for h in hdr], rows=ups,
-                              col_widths=[0.85] + [(w - 0.85) / 5] * 5), flex=1),
+        rv, grid = [r[0] for r in body], [r[1:] for r in body]
+        ups = [[v / m.price - 1 for v in line] for line in grid]
+        cf = '0.00%' if fmt == '0.00%' else MULT
+        d.stack(s, x, w, [dict(header=head, h=0.3 * 6, draw=lambda sl, x_, y_, w_, h_, rv=rv, hdr=hdr, grid=grid, cf=cf:
+                               d.sensitivity_table(sl, rv, hdr, grid, x_, y_, w_, row_fmt='0.00%', col_fmt=cf, row_h=0.3)),
+                          dict(header='Upside / (Downside) to Current Price', h=0.3 * 6,
+                               draw=lambda sl, x_, y_, w_, h_, rv=rv, hdr=hdr, ups=ups, cf=cf:
+                               d.sensitivity_table(sl, rv, hdr, ups, x_, y_, w_, row_fmt='0.00%', col_fmt=cf, fmt=PCT,
+                                                   row_h=0.3)),
                           dict(takeaway=f'Base case: **{fmt_value(body[2][3], USD)}** per share at '
                                         f'{fmt_value(body[2][0], "0.00%")} WACC')])
     return s
@@ -347,3 +349,102 @@ def valuation_section(d, m, merger=None):
     if merger is not None or any(n.endswith('_Merger') for n in m.wb.sheetnames):
         out.append(accretion_slide(d, merger or m))
     return out
+
+
+# ---------------------------------------------------------------- precedents, SOTP, sources and uses (v1.2)
+def precedents_slide(d, m, title='Precedent Transactions', takeaway=None, sources=None):
+    ws = m.sheet('Precedents')
+    hdr = m._find(ws, 'Close Date').row
+    deals = []
+    r = hdr + 1
+    while isinstance(ws.cell(r, 5).value, (int, float)):
+        deals.append(dict(date=ws.cell(r, 2).value, target=ws.cell(r, 3).value, acquirer=ws.cell(r, 4).value,
+                          ev=ws.cell(r, 5).value, ev_revenue=ws.cell(r, 8).value, ev_ebitda=ws.cell(r, 9).value,
+                          status=ws.cell(r, 10).value))
+        r += 1
+    q1, med, q3 = (m.value('Precedents', lab, 'I') for lab in ('25th Percentile', 'Median', '75th Percentile'))
+    terminated = any('terminat' in str(x_['status']).lower() for x_ in deals)
+    p1, p3 = m.value('Precedents', '25th Percentile', 'F', after='Statistic'), m.value('Precedents', '75th Percentile', 'F',
+                                                                                         after='Statistic')
+    takeaway = takeaway or (f'Recent deals cleared at a median {fmt_value(med, MULT)} LTM EBITDA; applied to {m.ticker} '
+                            f'the 25th to 75th percentile implies {fmt_value(p1, USD)} to {fmt_value(p3, USD)} per share')
+    s = d.content_slide(title, takeaway, sources=_src(m, sources),
+                        notes=_notes(f'Median EV / LTM EBITDA {fmt_value(med, MULT)} across closed deals.', m))
+    holder = {}
+
+    def table(sl, x, y, w, h):
+        holder['h'], holder['note'] = d.precedents_table(sl, deals, x, y, w, row_h=0.28)
+    implied = [[lab, fmt_value(m.value('Precedents', lab, 'C', after='Statistic'), MULT),
+                fmt_value(m.value('Precedents', lab, 'D', after='Statistic'), NUM),
+                fmt_value(m.value('Precedents', lab, 'F', after='Statistic'), USD),
+                fmt_value(m.value('Precedents', lab, 'G', after='Statistic'), PCT)]
+               for lab in ('25th Percentile', 'Median', '75th Percentile')]
+    d.stack(s, d.left, d.width, [
+        dict(header='Selected Transactions ($mm)', h=0.28 * (len(deals) + 3), draw=table),
+        dict(header=f'Implied {m.ticker} Share Price (EV / LTM EBITDA)', table=dict(
+            header=['Statistic', 'Multiple', 'Implied EV ($mm)', 'Price / Share', 'vs. Current'], rows=implied,
+            col_widths=[2.2, 1.2, 1.6, 1.4, 1.4]), flex=0),
+        dict(takeaway=f'Deals span **{fmt_value(q1, MULT)} to {fmt_value(q3, MULT)}** LTM EBITDA (25th to 75th percentile)'
+                      + ('; * terminated deals are excluded from the mean and median' if terminated else ''))])
+    return s
+
+
+def sotp_slide(d, m, title='Sum of the Parts Valuation', takeaway=None, sources=None):
+    ws = m.sheet('SOTP')
+    hdr = m._find(ws, 'Business').row
+    parts = []
+    r = hdr + 1
+    while isinstance(ws.cell(r, 4).value, (int, float)):
+        parts.append([ws.cell(r, c).value for c in range(2, 11)])
+        r += 1
+    px = [m.value('SOTP', 'Implied Share Price: Low / Mid / High ($)', c) for c in 'CDE']
+    nd = -m.value('SOTP', '(-) Net Debt', 'I')
+    takeaway = takeaway or (f'Valuing each business on its own peer multiples gives {fmt_value(px[0], USD)} to '
+                            f'{fmt_value(px[2], USD)} per share, {fmt_value(px[1], USD)} at the midpoint versus '
+                            f'{fmt_value(m.price, USD)} today')
+    s = d.content_slide(title, takeaway, sources=_src(m, sources),
+                        notes=_notes('Each segment valued at low / mid / high peer multiples of NTM EBITDA.', m))
+    rows = [[p[0], p[1], fmt_value(p[2], NUM)] + [fmt_value(p[k], MULT) for k in (3, 4, 5)] +
+            [fmt_value(p[k], NUM) for k in (6, 7, 8)] for p in parts]
+    rows.append(['**Total Enterprise Value**', '', '', '', '', ''] +
+                [f'**{fmt_value(m.value("SOTP", "Total Enterprise Value", c), NUM)}**' for c in 'HIJ'])
+    rows.append(['**Implied Share Price**', '', '', '', '', ''] + [f'**{fmt_value(v, USD)}**' for v in px])
+    d.stack(s, d.left, d.width, [
+        dict(header='Segment Valuation ($mm)', table=dict(
+            header=['Business', 'Metric', 'Value', 'Low', 'Mid', 'High', 'EV Low', 'EV Mid', 'EV High'], rows=rows,
+            col_widths=[2.0, 1.1, 0.8, 0.7, 0.7, 0.7, 0.9, 0.9, 0.9]), flex=0),
+        dict(header='Value Build at Mid Multiples ($mm)', draw=lambda sl, x, y, w, h: d.sotp_bridge(
+            sl, [(p[0], p[7]) for p in parts], x, y, w, h, net_debt=nd)),
+        dict(takeaway=f'Every **$1bn** of segment value is worth about '
+                      f'**{fmt_value(m.value("SOTP", "Value per Share of Each $1bn of Segment Value ($)"), USD)}** per share; '
+                      f'the midpoint is **{fmt_value(px[1] / m.price - 1, PCT)}** versus the current price')])
+    return s
+
+
+def sources_uses_slide(d, m, title='Sources and Uses', takeaway=None, sources=None):
+    ws = m.sheet('Merger')
+    tgt = ws.title.split('_')[0]
+    acq = m.ticker
+    v = lambda lab: m.value('Merger', lab)
+    src = [(f'{acq} Cash on Hand', v(f'{acq} Cash on Hand')), ('New Debt', v('New Debt')), (f'{acq} Stock Issued', v(f'{acq} Stock Issued'))]
+    src = [(a, b) for a, b in src if abs(b) > 0.005]
+    uses = [(f'Purchase of {tgt} Equity', v(f'Purchase of {tgt} Equity')), ('Transaction Fees', v('Transaction Fees'))]
+    own_acq, own_tgt = v(f'{acq} Shareholders'), v(f'{tgt} Shareholders')
+    takeaway = takeaway or (f'The {fmt_value(v("Total Sources"), USD1)}mm purchase is funded '
+                            f'{fmt_value(v("% Cash"), "0%")} cash, {fmt_value(v("% New Debt"), "0%")} debt and '
+                            f'{fmt_value(v("% Stock"), "0%")} stock, leaving {acq} holders with {fmt_value(own_acq, PCT)} '
+                            f'of the combined company')
+    s = d.content_slide(title, takeaway, sources=_src(m, sources),
+                        notes=_notes(f'Financing case: {fmt_value(v("% Cash"), "0%")} cash / {fmt_value(v("% New Debt"), "0%")} '
+                                     f'debt / {fmt_value(v("% Stock"), "0%")} stock.', m))
+    n = max(len(src), len(uses))
+    d.stack(s, d.left, d.width, [
+        dict(header='Sources and Uses of Funds ($mm)', h=0.28 * (n + 2),
+             draw=lambda sl, x, y, w, h: d.sources_uses(sl, src, uses, x, y, w, row_h=0.28)),
+        dict(header='Pro Forma Ownership at Close', min_h=2.0, draw=lambda sl, x, y, w, h: d.ownership(
+            sl, [(f'{acq} Shareholders', v(f'{acq} Diluted Shares Outstanding (mm)')), (f'{tgt} Shareholders', v('New Shares Issued (mm)'))],
+            x, y, w, h)),
+        dict(takeaway=f'Offer of **{fmt_value(v("Offer Price per Share ($)"), USD)}** per share is a '
+                      f'**{fmt_value(v("Offer Price per Share ($)") / v(f"{acq} Share Price ($)"), "0.000")}x** exchange ratio '
+                      f'if paid all in stock; {tgt} holders would own **{fmt_value(own_tgt, PCT)}** at this mix')])
+    return s

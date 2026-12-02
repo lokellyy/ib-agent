@@ -190,3 +190,47 @@ def test_sibc_shim_still_imports():
     import ib_build
     import sibc_build
     assert sibc_build is ib_build and sibc_build.Deck is ib_build.Deck
+
+
+# ---------- v1.2 slide types ----------
+def test_sensitivity_table_highlights_base(deck, tmp_path):
+    s = _slide(deck, 'DCF Sensitivity')
+    gf = deck.sensitivity_table(s, [0.09, 0.10, 0.11], [0.02, 0.025, 0.03],
+                                [[40, 42, 44], [36, 38, 40], [33, 35, 37]], deck.left, deck.top + 0.3, 5.0)
+    center = gf.table.cell(2, 2)
+    assert center.text_frame.text == '$38.00' and center.text_frame.paragraphs[0].runs[0].font.bold
+    assert gf.table.cell(0, 1).text_frame.text == '2.0%'
+    _save_and_check(deck, tmp_path)
+
+
+def test_sources_and_uses_totals_line_up(deck, tmp_path):
+    s = _slide(deck, 'Sources and Uses')
+    h = deck.sources_uses(s, [('Cash', 840.0), ('New Debt', 1268.2), ('Stock', 1109.7)],
+                          [('Purchase of Equity', 3170.5), ('Fees', 47.4)], deck.left, deck.top + 0.3, deck.width)
+    tables = [sh.table for sh in s.shapes if sh.has_table]
+    assert len(tables) == 2 and len(tables[0].rows) == len(tables[1].rows) == 5
+    assert tables[0].cell(4, 1).text_frame.text == '3,217.9' and abs(h - 0.26 * 5) < 1e-9
+    _save_and_check(deck, tmp_path)
+
+
+def test_ownership_and_precedents(deck, tmp_path):
+    s = _slide(deck, 'Pro Forma Ownership')
+    deck.ownership(s, [('Acquirer Shareholders', 255.1), ('Target Shareholders', 24.7)], deck.left, deck.top + 0.3,
+                   deck.width, 2.5)
+    s2 = _slide(deck, 'Precedent Transactions')
+    deals = [dict(date='Jun-25', target='Alpha', acquirer='Buyer', ev=4200, ev_revenue=1.6, ev_ebitda=11.7),
+             dict(date='Feb-23', target='Beta', acquirer='Sponsor', ev=5300, ev_revenue=1.9, ev_ebitda=12.6,
+                  status='Terminated 08/2023'),
+             dict(date='Jul-22', target='Gamma', acquirer='Buyer', ev=3600, ev_revenue=1.6, ev_ebitda=11.5)]
+    h, note = deck.precedents_table(s2, deals, deck.left, deck.top + 0.3, deck.width)
+    tbl = next(sh.table for sh in s2.shapes if sh.has_table)
+    assert 'Beta*' in [tbl.cell(r, 1).text_frame.text for r in range(1, 4)] and note.startswith('*')
+    assert tbl.cell(5, 5).text_frame.text == '11.6x'        # median of closed deals only
+    _save_and_check(deck, tmp_path)
+
+
+def test_sotp_bridge(deck, tmp_path):
+    s = _slide(deck, 'Sum of the Parts')
+    deck.sotp_bridge(s, [('Equipment', 5880), ('Services', 5910)], deck.left, deck.top + 0.3, deck.width, 4.0,
+                     net_debt=-258)
+    _save_and_check(deck, tmp_path)

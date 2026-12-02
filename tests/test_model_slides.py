@@ -58,3 +58,15 @@ def test_every_model_slide_builds_and_passes_the_checker(models, tmp_path):
     assert all(fmt_value(v, '0.0%') in _text(slides[4]) for v in acc)
     hi = max(r for r in mm.row('Merger', 'Pro Forma Debt / EBITDA', forecast_only=True))
     assert fmt_value(hi, '0.0x') in _text(slides[4])
+
+
+def test_v12_model_slides(models, tmp_path):
+    m, mm = models
+    d = ib_build.Deck(*GENERIC)
+    sl = [ms.precedents_slide(d, m), ms.sotp_slide(d, m), ms.sources_uses_slide(d, mm)]
+    out = tmp_path / 'n.pptx'
+    d.save(str(out))
+    assert check_deck.check(str(out), GENERIC[1]) == {}
+    assert fmt_value(m.value('Precedents', 'Median', 'I'), '0.0x') in _text(sl[0])
+    assert fmt_value(m.value('SOTP', 'Implied Share Price: Low / Mid / High ($)', 'D'), '$#,##0.00') in _text(sl[1])
+    assert fmt_value(mm.value('Merger', 'Total Sources'), '#,##0.0') in _text(sl[2])

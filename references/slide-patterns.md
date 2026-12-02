@@ -19,6 +19,8 @@ Vary the patterns across a deck. Do not put every section on bullets plus one ch
 9. Valuation backup tables (DCF, WACC, comps, precedents)
 10. Section divider, title, team and thank-you slides
 11. Preview quirks
+12. Deal and valuation slides (v1.2): sensitivity tables, sources and uses, pro forma ownership,
+    precedent transactions, sum of the parts, and slides built straight from a model
 
 ## 0. Pie and doughnut charts
 
@@ -267,3 +269,28 @@ these:
   (`tickLblSkip`).
 - Garamond is replaced by a wider serif, so Goldman text looks tighter than it will be.
 - The Arial Narrow takeaway can wrap slightly earlier in the preview.
+
+## 12. Deal and valuation slides (v1.2)
+
+These use the same table, chart and dotted-box rules as everything else. When the numbers come from a
+model built by `model_build.py`, use the `model_slides.py` functions so every figure traces to a cell.
+
+```python
+d.sensitivity_table(s, [0.095, 0.10, 0.105], [0.02, 0.025, 0.03], grid, x, y, w,
+                    row_fmt='0.0%', col_fmt='0.0%', fmt='$#,##0.00')    # base case (center) shaded and bold
+d.sources_uses(s, [('Cash on Hand', 840), ('New Debt', 1268), ('Stock Issued', 1110)],
+               [('Purchase of Equity', 3170), ('Fees', 47)], x, y, w)   # totals line up, % of total column
+d.ownership(s, [('Acquirer Shareholders', 255.1), ('Target Shareholders', 24.7)], x, y, w, h)
+h, note = d.precedents_table(s, deals, x, y, w)     # mean / median over closed deals; terminated marked *
+d.sotp_bridge(s, [('Equipment', 5880), ('Services', 5910)], x, y, w, h, net_debt=-258)
+```
+
+From a model (`ModelData('Model.xlsx')`): `football_field_slide`, `dcf_slide` (assumptions, UFCF table, EV
+bridge), `sensitivity_slide` (price and upside grids), `comps_slide`, `precedents_slide`, `sotp_slide`,
+`accretion_slide` and `sources_uses_slide` (with pro forma ownership). Each writes a default takeaway that
+states the numbers; pass `takeaway=` with the real so-what for the deck.
+
+Layout notes:
+- Sensitivity grids: price grid on top, upside / (downside) grid under it, one method per column.
+- Sources and uses always balance; the builder warns if they don't.
+- Precedents: note terminated deals in the dotted box or the footnote, and keep them out of the stats.

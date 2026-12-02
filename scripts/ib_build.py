@@ -591,7 +591,8 @@ class Deck:
                 tf = cell.text_frame
                 p = tf.paragraphs[0]
                 txt = '' if val is None else str(val)
-                numeric = bool(re.fullmatch(r'[\s$(\-–]*[\d.,]+[x%)]*\s*\w{0,4}|- -|n/a|NM', txt))
+                numeric = bool(re.fullmatch(r'[\s$(\-–]*[\d.,]+[x%)]*\s*\w{0,4}|- -|n/a|NM', txt.replace('**', '')))
+                p.font.size = Pt(size)   # empty cells keep the table's size, so padding rows stay the same height
                 p.alignment = PP_ALIGN.CENTER if is_head else (ALIGN[num_align] if (c > 0 and numeric) else PP_ALIGN.LEFT)
                 _runs(p, txt, self.font, size, 'FFFFFF' if is_head else '000000',
                       bold=True if (is_head or (c == 0 and first_col_bold)) else None)
@@ -2098,6 +2099,84 @@ class Deck:
         return gf
 
     # ---------- save ----------
+    # ---------- deal and valuation tables (v1.2) ----------
+    def sensitivity_table(self, slide, row_vals, col_vals, grid, x, y, w, row_fmt='0.0%', col_fmt='0.0%',
+                          fmt='$#,##0.00', corner='WACC', base=None, row_h=0.26, size=None):
+        """Two-way sensitivity grid (e.g. WACC down, growth across). The base case cell (default: the center)
+        is shaded with a light tint of the primary color and set in bold, so the eye finds it first."""
+        header = [corner] + [fmt_value(c, col_fmt) for c in col_vals]
+        rows = [[fmt_value(r, row_fmt)] + [fmt_value(v, fmt) for v in line] for r, line in zip(row_vals, grid)]
+        gf = self.table(slide, header, rows, x, y, w, col_widths=[1.15] + [1] * len(col_vals), row_h=row_h, size=size)
+        bi, bj = base if base is not None else (len(row_vals) // 2, len(col_vals) // 2)
+        cell = gf.table.cell(bi + 1, bj + 1)
+        cell.fill.solid()
+        cell.fill.fore_color.rgb = _rgb(tint(self.pal['primary'], 0.75))
+        for r in cell.text_frame.paragraphs[0].runs:
+            r.font.bold = True
+        return gf
+
+    def sources_uses(self, slide, sources, uses, x, y, w, fmt='#,##0.0', unit='$mm', row_h=0.26, size=None, gap=0.2):
+        """Sources and uses side by side. sources / uses: [(label, amount), ...]. Each table gets a % of total
+        column and a bold total row; the shorter one is padded so the totals line up. Returns the height."""
+        n = max(len(sources), len(uses))
+
+        def rows(items):
+            tot = sum(v for _, v in items) or 1
+            out = [[lab, fmt_value(v, fmt), fmt_value(v / tot, '0.0%')] for lab, v in items]
+            out += [['', '', '']] * (n - len(items))
+            return out + [['**Total**', f'**{fmt_value(tot, fmt)}**', '**100.0%**']]
+        cw = (w - gap) / 2
+        for i, (title, items) in enumerate((('Sources', sources), ('Uses', uses))):
+            self.table(slide, [title, f'Amount ({unit})', '% of Total'], rows(items), x + i * (cw + gap), y, cw,
+                       col_widths=[2.0, 1.1, 0.9], row_h=row_h, size=size)
+        if abs(sum(v for _, v in sources) - sum(v for _, v in uses)) > 0.05:
+            print('[sources_uses] sources and uses do not match; check the numbers')
+        return row_h * (n + 2)
+
+    def ownership(self, slide, holders, x, y, w, h, fmt='#,##0.0', name='Pro Forma Ownership', split=0.55):
+        """Pro forma ownership: a doughnut of each holder's share with a table of shares and % beside it.
+        holders: [('Acquirer shareholders', 255.1), ('Target shareholders', 24.7)] (shares in millions)."""
+        tot = sum(v for _, v in holders)
+        cw = w * split
+        self.chart(slide, 'doughnut', [n for n, _ in holders], {'Ownership': [v / tot for _, v in holders]}, x, y, cw, h,
+                   name=name, number_format='0.0%')
+        rows = [[n, fmt_value(v, fmt), fmt_value(v / tot, '0.0%')] for n, v in holders]
+        rows.append(['**Pro Forma Total**', f'**{fmt_value(tot, fmt)}**', '**100.0%**'])
+        tw = w - cw - 0.15
+        rh = 0.28
+        self.table(slide, ['Holder', 'Shares (mm)', '% Owned'], rows, x + cw + 0.15, y + max(0, (h - rh * (len(rows) + 1)) / 2),
+                   tw, col_widths=[1.7, 0.9, 0.8], row_h=rh)
+
+    def precedents_table(self, slide, deals, x, y, w, row_h=0.24, size=None, fmt='#,##0'):
+        """Precedent transactions. deals: dicts with date, target, acquirer, ev, ev_revenue, ev_ebitda and an
+        optional status ('Terminated ...'). Adds Mean and Median rows over closed deals; terminated deals are
+        marked * and left out of the stats. Returns (height, footnote or None)."""
+        import statistics
+        rows, closed = [], []
+        for dl in deals:
+            term = 'terminat' in str(dl.get('status', '')).lower()
+            date = dl['date'].strftime('%b-%y') if hasattr(dl['date'], 'strftime') else str(dl['date'])
+            rows.append([date, dl['target'] + ('*' if term else ''), dl['acquirer'], fmt_value(dl['ev'], fmt),
+                         fmt_value(dl['ev_revenue'], '0.0x'), fmt_value(dl['ev_ebitda'], '0.0x')])
+            if not term:
+                closed.append(dl)
+        for lab, f in (('Mean', statistics.mean), ('Median', statistics.median)):
+            rows.append([f'**{lab}**', '', '', '', f'**{fmt_value(f([d_["ev_revenue"] for d_ in closed]), "0.0x")}**',
+                         f'**{fmt_value(f([d_["ev_ebitda"] for d_ in closed]), "0.0x")}**'])
+        self.table(slide, ['Date', 'Target', 'Acquirer', 'EV ($mm)', 'EV / LTM Rev.', 'EV / LTM EBITDA'], rows, x, y, w,
+                   col_widths=[0.8, 2.0, 2.0, 1.0, 1.1, 1.2], row_h=row_h, size=size, first_col_bold=False)
+        note = '* Terminated; excluded from mean and median' if len(closed) < len(deals) else None
+        return row_h * (len(rows) + 1), note
+
+    def sotp_bridge(self, slide, parts, x, y, w, h, net_debt, name='Sum of the Parts', fmt='#,##0'):
+        """Sum-of-the-parts build: each business's value stacks up to enterprise value, then net debt comes off
+        to equity value. parts: [('Equipment', 5880), ('Services', 5910)]; net_debt: positive for debt."""
+        ev = sum(v for _, v in parts)
+        steps = list(parts) + [('Enterprise Value', ev), ('Net Debt' if net_debt >= 0 else 'Net Cash', -net_debt),
+                               ('Equity Value', ev - net_debt)]
+        n = len(parts)
+        return self.waterfall(slide, steps, x, y, w, h, name=name, fmt=fmt, totals=[0, n, n + 2])
+
     def _remove_template_slides(self):
         lst = self.prs.slides._sldIdLst
         for sid in self._template_ids:
