@@ -729,8 +729,9 @@ def build_company(model, co, tab):
                cells={'C': t.get('size', t['balance']) if rev else t.get('original', t['balance'])}, value_col='C')
         DB.add(f'{p}_amort', 'Mandatory Amortization (% of original per year)', cells={'C': t.get('amortization', 0)},
                value_col='C', fmt='pct')
-        DB.add(f'{p}_sweep', 'Cash Sweep (1 = yes)', cells={'C': int(bool(t.get('sweep', False)) or rev)},
-               value_col='C', fmt='flag')
+        if not rev:          # a revolver always draws and repays from the cash left, so it needs no sweep switch
+            DB.add(f'{p}_sweep', 'Cash Sweep (1 = yes)', cells={'C': int(bool(t.get('sweep', False)))},
+                   value_col='C', fmt='flag')
         rate = t['rate'] if isinstance(t['rate'], list) else [t['rate']] * nf
         DB.add(f'{p}_rate', 'Interest Rate', fcst=rate, fmt='pct', note=t.get('note'))
         DB.add(f'{p}_beg', 'Beginning Balance', fcst=f'={{{p}_end@p}}')

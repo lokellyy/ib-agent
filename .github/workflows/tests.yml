@@ -15,10 +15,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Fonts and LibreOffice (text measurement and headless model recalculation)
+      - name: Fonts, LibreOffice and a word list (text measurement, model recalculation, label spelling)
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends fonts-liberation libreoffice-calc-nogui
+          sudo apt-get install -y --no-install-recommends fonts-liberation libreoffice-calc-nogui wamerican
       - name: Install
         run: |
           python -m pip install --upgrade pip
