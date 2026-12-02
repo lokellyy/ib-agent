@@ -12,6 +12,4 @@ references/decks/rendered/
 output/
 *.pptx.tmp
 ~$*.pptx
-# Excel models: add on purpose with git add -f if you want them public
-models/**/*.xlsx
-!models/README.md
+~$*.xlsx
