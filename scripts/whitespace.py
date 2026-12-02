@@ -66,7 +66,7 @@ def measure(path, top=1.3, bottom=6.9, left=0.15, right=0.15, thresh=238):
                 hole_sqin=round(area * 0.01, 2), hole_at=(round(left + cx * 0.1, 1), round(top + cy * 0.1, 1)),
                 bottom_gap=round((len(grid) - 1 - last_ink) * 0.1, 1))
 
-if __name__ == '__main__':
+def main():
     ap = argparse.ArgumentParser(); ap.add_argument('images', nargs='+')
     ap.add_argument('--top', type=float, default=1.3); ap.add_argument('--bottom', type=float, default=6.9)
     ap.add_argument('--json', action='store_true'); ap.add_argument('--chart', default='')
@@ -79,7 +79,7 @@ if __name__ == '__main__':
         m_ = _j.load(open(a.profile))['margins']
         top, bottom, left, right = m_['top'] - 0.05, m_['bottom'] + 0.02, max(m_['left'] - 0.1, 0.05), max(m_['right'] - 0.1, 0.05)
     res = [measure(p, top, bottom, left, right) for p in a.images]
-    if a.json: print(json.dumps(res)); sys.exit()
+    if a.json: print(json.dumps(res)); return
     # Targets = as dense as the better half of past SIBC slides (156 content slides measured).
     # Measured on 156 past content slides: grid slides fill a median 56% (largest 1"+ gap ~1.1 sq in);
     # full-slide charts fill a median 38%. Targets sit at the typical past slide.
@@ -98,3 +98,7 @@ if __name__ == '__main__':
         print(f"{r['slide']} [{kind}]: fill {r['fill']:.0%} | largest hole {r['hole_w']}x{r['hole_h']}in "
               f"({r['hole_sqin']} sq in) | bottom gap {r['bottom_gap']}in  {status}")
     print(f"\n{bad} slide(s) waste space and need rework." if bad else "\nNo slide wastes space.")
+
+
+if __name__ == '__main__':
+    main()

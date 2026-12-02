@@ -13,3 +13,6 @@ output/
 *.pptx.tmp
 ~$*.pptx
 ~$*.xlsx
+*.egg-info/
+build/
+dist/

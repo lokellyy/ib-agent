@@ -16,11 +16,15 @@ It is packaged as a Claude skill (`SKILL.md`), so an agent reads the rules, insp
 ## Quick start
 
 ```bash
-pip install python-pptx pytest
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[test]"                            # or: pip install -r requirements.txt
 python scripts/setup_fonts.py                       # once, for Garamond previews
 python scripts/inspect_template.py path/to/template.pptx
-python -m pytest tests -q
+pytest -q
 ```
+
+The tests build every slide type into the bundled generic template (`assets/templates/`), so they
+run without the private reference decks. GitHub Actions runs them on every push.
 
 To use it as a Claude skill, zip the folder and upload it, or point Claude Code at this repo and ask for a deck.
 
@@ -42,4 +46,3 @@ models/                  financial models (coming soon)
 - **Models.** Learn from real DCF, comps, LBO, and M&A models, build them in Excel with live formulas, and link model outputs straight into slides.
 - **Full pitch book flow.** Situation overview, company profile, market, valuation, recommendation.
 - **More slide types.** Precedent transactions, sum-of-the-parts, sources and uses, pro forma ownership, sensitivity tables.
-- CI that runs the tests on every push.

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ib-slides"
+version = "1.2.0"
+description = "An investment banking agent skill: pitch book slides in a measured house style and Excel models with live formulas."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "python-pptx>=1.0",
+    "openpyxl>=3.1",
+    "pillow>=10.0",
+    "pyyaml>=6.0",
+    "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+ib-inspect-template = "inspect_template:main"
+ib-check-deck = "check_deck:main"
+ib-whitespace = "whitespace:main"
+ib-generic-template = "make_generic_template:main"
+
+# The scripts stay flat in scripts/ so the skill can use them by path.
+# Install with `pip install -e .` (editable) so the modules find assets/ and references/.
+[tool.setuptools]
+package-dir = { "" = "scripts" }
+py-modules = [
+    "ib_build",
+    "sibc_build",
+    "inspect_template",
+    "check_deck",
+    "whitespace",
+    "setup_fonts",
+    "make_generic_template",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts", "tests"]

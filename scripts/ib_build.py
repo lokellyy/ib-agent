@@ -95,6 +95,12 @@ _FONT_FILES = {
     ('serif', False): os.path.join(_ASSETS, 'EBGaramond12-Regular.otf'),
     ('serif', True): os.path.join(_ASSETS, 'EBGaramond12-Bold.otf'),
 }
+# Arial has the same widths as Liberation Sans; use it where Liberation isn't installed (macOS, Windows)
+_FALLBACK_FONTS = {
+    ('sans', False): ['/System/Library/Fonts/Supplemental/Arial.ttf', '/Library/Fonts/Arial.ttf', 'C:/Windows/Fonts/arial.ttf'],
+    ('sans', True): ['/System/Library/Fonts/Supplemental/Arial Bold.ttf', '/Library/Fonts/Arial Bold.ttf',
+                     'C:/Windows/Fonts/arialbd.ttf'],
+}
 _SERIF = ('garamond', 'georgia', 'times', 'cambria', 'book antiqua', 'palatino', 'century')
 _font_cache = {}
 
@@ -104,10 +110,13 @@ def _pil_font(name, bold):
     fam = 'serif' if any(k in (name or '').lower() for k in _SERIF) else 'sans'
     key = (fam, bool(bold))
     if key not in _font_cache:
-        try:
-            _font_cache[key] = ImageFont.truetype(_FONT_FILES[key], 1000)
-        except Exception:
-            _font_cache[key] = None
+        _font_cache[key] = None
+        for path in [_FONT_FILES[key]] + _FALLBACK_FONTS.get(key, []):
+            try:
+                _font_cache[key] = ImageFont.truetype(path, 1000)
+                break
+            except Exception:
+                continue
     return _font_cache[key]
 
 

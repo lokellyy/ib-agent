@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SIBC house-style checker. Flags the small slips that make a deck look "almost right".
+"""House-style checker. Flags the small slips that make a deck look "almost right".
 
 Usage: python check_deck.py deck.pptx [--profile profile.json] [--skip 1,2]
 
@@ -24,14 +24,12 @@ def xml(el):
     return etree.tostring(el, encoding=str)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('deck'); ap.add_argument('--profile'); ap.add_argument('--skip', default='')
-    a = ap.parse_args()
-    prs = Presentation(a.deck)
+def check(deck, profile=None, skip=()):
+    """Check a deck. Returns {slide number: [(type, message), ...]}."""
+    prs = Presentation(deck)
     W, H = prs.slide_width / E, prs.slide_height / E
-    prof = json.load(open(a.profile)) if a.profile else {}
-    skip = {int(x) for x in a.skip.split(',') if x.strip()}
+    prof = (json.load(open(profile)) if isinstance(profile, str) else profile) or {}
+    skip = set(skip)
 
     # Allowed fonts: the profile font plus any font the template itself uses on masters/layouts.
     allowed = set()
@@ -201,7 +199,14 @@ def main():
         common = collections.Counter(tags.values()).most_common(1)[0][0]
         for n, t in tags.items():
             if t != common: issues[n].append(('DATE TAG', f'Header says "{t}" but the rest of the deck says "{common}"'))
+    return dict(issues)
 
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('deck'); ap.add_argument('--profile'); ap.add_argument('--skip', default='')
+    a = ap.parse_args()
+    issues = check(a.deck, a.profile, {int(x) for x in a.skip.split(',') if x.strip()})
     total = sum(len(v) for v in issues.values())
     print(f'{a.deck}: {total} issue(s) on {len(issues)} slide(s)')
     for n in sorted(issues):
