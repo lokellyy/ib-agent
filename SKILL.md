@@ -19,7 +19,8 @@ and checks the Excel models those slides come from (see "Financial models" below
   user has no template and no SIBC project.
 
 Read these before building (they are short):
-- `references/house-style.md`: the rules. Always read.
+- `references/house-style.md`: the shared rules. Always read.
+- `references/styles/<profile>.md`: the style profile you picked (SIBC or generic IB).
 - `references/slide-patterns.md`: layouts and builder recipes for the common slide types.
 - `references/company-overview-patterns.md`: measured study of 9 real company overview slides.
 - `references/decks/README.md`: the reference decks and which slide is which type. Every slide is
@@ -35,6 +36,7 @@ Scripts (in `scripts/`):
 - `check_deck.py`: house-style checker for any deck.
 - `whitespace.py`: measures white space on rendered slides against past SIBC decks.
 - `setup_fonts.py`: run once per session so Garamond (Goldman) decks preview accurately.
+- `make_generic_template.py`: rebuilds the generic IB template in `assets/templates/`.
 - `icons.js`: renders icons for icon lists (called by the builder).
 
 ## Workflow
@@ -91,7 +93,7 @@ Then open `profile.json` and fix it against what the script printed:
 - Ready-made profiles for the two favorite templates are in `references/decks/profiles/`. If the
   project uses one of those templates, start from that profile.
 - When the written guide and the template's finished slides disagree, match the finished
-  slides and mention the conflict once at the end (see house-style.md section 11).
+  slides and mention the conflict once at the end (see house-style.md section 11 and `styles/sibc.md`).
 
 Then build one test slide and put it side by side with a finished slide from the template
 (render both). Fix the profile until they look like siblings. This check catches most
@@ -101,7 +103,7 @@ problems early.
 
 For a full deck or a section (more than about 4 slides), draft the outline first as a short
 list of titles plus takeaways and confirm it with the user. Use the standard storyline in
-house-style.md section 9 unless they want something else. For one to three slides, just
+house-style.md section 9 (the storyline in your style profile file) unless they want something else. For one to three slides, just
 build.
 
 A good takeaway states the so-what in one sentence. If the titles and takeaways alone don't

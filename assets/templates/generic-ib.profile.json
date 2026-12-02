@@ -1,0 +1,85 @@
+{
+  "template": "generic-ib.pptx",
+  "slide_w": 10.0,
+  "slide_h": 7.5,
+  "font": "Arial",
+  "sizes": {
+    "title": 20,
+    "takeaway": 11,
+    "header": 12,
+    "body": 10,
+    "small": 8,
+    "source": 8,
+    "chart": 9
+  },
+  "bold": {
+    "title": true,
+    "takeaway": true,
+    "header": true
+  },
+  "role_style": {
+    "title": {},
+    "takeaway": {},
+    "sources": {
+      "size": 8
+    }
+  },
+  "source_italic": false,
+  "palette": {
+    "primary": "0B2D5B",
+    "secondary": "2E75B6",
+    "accent": "7F8FA6",
+    "series": [
+      "0B2D5B",
+      "2E75B6",
+      "7F8FA6",
+      "9DC3E6",
+      "C9A227",
+      "A6A6A6"
+    ],
+    "light": "F2F2F2",
+    "text": "000000",
+    "takeaway": null,
+    "pair": [
+      "0B2D5B",
+      "9DC3E6"
+    ]
+  },
+  "chart": {
+    "y_axis": false,
+    "y_ticks": 6,
+    "gridlines": false,
+    "shade_estimates": true,
+    "number_format": "#,##0.0;(#,##0.0)"
+  },
+  "bullet_space_after": 4,
+  "timeline_style": "line",
+  "margins": {
+    "left": 0.3,
+    "right": 0.3,
+    "top": 1.2,
+    "bottom": 6.88
+  },
+  "layouts": {
+    "content": "0:IB Content",
+    "roles": {
+      "title": 0,
+      "takeaway": 13,
+      "sources": 14
+    },
+    "divider": "0:IB Divider",
+    "title": "0:IB Title"
+  },
+  "takeaway_box": null,
+  "date_tag": null,
+  "guide_text": null,
+  "notes_required": true,
+  "dashed_box": {
+    "dash": "dash",
+    "width": 1.0,
+    "color": "0B2D5B"
+  },
+  "_hand_fixes": [
+    "generic IB profile: content starts under the navy rule at 1.15\", sky blue as the second series of a pair, notes on every slide"
+  ]
+}

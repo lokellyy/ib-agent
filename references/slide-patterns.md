@@ -1,6 +1,6 @@
-# SIBC Slide Patterns
+# Slide Patterns
 
-The slide types that recur across SIBC decks, with layouts measured from the Crocs deck
+The slide types that recur across banker decks (measured on SIBC decks), with layouts measured from the Crocs deck
 (10" x 7.5", 0.25" margins, content from y 1.35 to 6.85) and the builder calls that make
 them. Scale positions if the template's margins differ; `d.cols()`, `d.left`, `d.top` and
 `d.width` already follow the profile.

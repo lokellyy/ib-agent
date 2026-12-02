@@ -1,11 +1,16 @@
-# SIBC House Style
+# House Style
 
-Distilled from five past SIBC decks, all kept in `references/decks/` (see its README): the Morgan
-Stanley Crocs/Wolverine deck ("Crocadialed") and four Goldman Sachs Strategic Advisory decks
-(BellRing "Deck_vFF", VSE, and two Warby Parker decks). **Crocadialed and Deck_vFF are the house
-favorites; when in doubt, copy what they do.** Images of every slide are in
-`references/decks/slides/<deck>/sNN.jpg` for side-by-side checks, and `references/company-overview-patterns.md`
-is a measured study of the company overview slide.
+The slide rules every deck follows, whatever the firm or template. They were measured from five
+real Notre Dame SIBC decks (see `references/decks/README.md`) and hold for any banker-style deck.
+Firm- and template-specific details live in a **style profile**:
+
+- `references/styles/sibc.md`: SIBC projects in a partner firm's template (Morgan Stanley, Goldman).
+- `references/styles/generic-ib.md`: a clean bank-style deck when there is no template.
+
+Images of every reference slide are in `references/decks/slides/<deck>/sNN.jpg` for side-by-side
+checks, and `references/company-overview-patterns.md` is a measured study of the company overview
+slide. Where an example below names a template (Crocadialed, Deck_vFF), the profile file has the
+full details.
 
 ## Contents
 1. What the template controls vs. what never changes
@@ -16,26 +21,25 @@ is a measured study of the company overview slide.
 6. Tables, boxes and callouts
 7. Color use
 8. Speaker notes
-9. Standard storyline
-10. Known templates
+9. Storyline
+10. Templates and profiles
 11. When the guide and the finished slides disagree
 12. Density: fill the slide
 
 ## 1. What the template controls vs. what never changes
 
-Every SIBC project uses the partner firm's template, so the look changes from project to
-project. The structure does not.
+Each project uses a firm template, so the look changes from project to project. The structure
+does not.
 
-The **template** decides: font family (Arial for Morgan Stanley, Garamond for Goldman),
-exact title and takeaway sizes, colors, logos, header and footer furniture, the date tag
-("SPRING 2026"), whether charts show a y-axis, and whether sources are italic.
+The **template** decides: font family, exact title and takeaway sizes, colors, logos, header and
+footer furniture, any date tag, whether charts show a y-axis, and whether sources are italic.
 
-Templates usually carry their own formatting guide in a text box parked just off the edge of
-the slide master, sometimes with numbered color swatches. `inspect_template.py` prints it.
-That guide wins over this file for anything it covers.
+Templates often carry their own formatting guide in a text box parked just off the edge of the
+slide master, sometimes with numbered color swatches. `inspect_template.py` prints it. That guide
+wins over this file for anything it covers.
 
 The **house style** (this file) never changes: the slide anatomy, the writing rules, the chart
-rules, the number conventions and the storyline.
+rules, the number conventions and the density targets.
 
 ## 2. Slide anatomy
 
@@ -111,10 +115,8 @@ space: the lowest content on a typical past slide ends within 0.1" of the footer
 - Percentages: one decimal in tables and labels (21.0%), none in big callouts if cleaner.
 - Thousands separators always ($1,299).
 - Units live in the header: ($mm), ($bn), ($ per share).
-- Morgan Stanley template: zeros show as "- -", and dollar amounts drop decimals where the
-  unit allows it ($499mm, not $499.2mm), except billions ($6.4bn).
-- Goldman templates: 1 decimal point on figures and data labels.
 - Timelines and stock charts end at the current month.
+- Template-specific number rules (zeros as "- -", decimals) are in the style profile file.
 
 ## 5. Charts
 
@@ -202,9 +204,7 @@ SIBC has made) and checked against the Goldman decks. The builder applies all of
 - Options: `cagr_arrows=False` to drop the arrows, `cagr_arrows=['9.7% CAGR', '6.5% CAGR']` to
   set the labels yourself, `line_color=` to change the gray.
 
-Template-specific:
-- Morgan Stanley: navy, teal, blue, gray palette; 9pt chart text.
-- Goldman: the client's brand palette; 10pt chart text.
+Template-specific chart sizes and palettes are in the style profile file.
 
 ## 6. Tables, boxes and callouts
 
@@ -276,52 +276,26 @@ Morgan Stanley's guide asks for speaker notes on the most important parts of eac
 2 to 4 sentences per content slide: the point of the slide and the one number to remember.
 Do it for every template; it helps the presenters.
 
-## 9. Standard storyline
+## 9. Storyline
 
-Most SIBC strategic advisory decks follow this order:
+Each profile has its standard storyline: `styles/sibc.md` for SIBC strategic advisory decks,
+`styles/generic-ib.md` for a sell-side or buy-side pitch book. Use it unless the user wants
+something else. Section dividers separate the main parts; an agenda slide with the current
+section highlighted is the other common choice.
 
-1. Title slide (project, school and council, date)
-2. Team introduction (photo, name, class year, major, hometown, hall)
-3. Table of contents or executive summary
-4. Company overview (snapshot, key financials, revenue mix, management, timeline)
-5. Segment or brand overview, business model, evolution, annotated stock chart
-6. Industry overview and trends
-7. Strategic considerations or reasons to pursue alternatives
-8. Valuation: football field, DCF, comps, precedents, operating cases (Street vs Management)
-9. Strategic alternatives (M&A, minority stake, LBO, equity or debt raise), each with a
-   "why" and "why not"
-10. Final recommendation and pro forma impact, integration or 5 year plan
-11. Thank you
-12. Appendix: financial statements, full DCF, WACC, comps and precedent tables, sensitivity
-    matrices, backup slides
+## 10. Templates and profiles
 
-Section dividers ("II. Industry and Company Overviews") separate the main parts. The Goldman
-decks use a repeated agenda slide with the current section highlighted instead.
-
-## 10. Known templates
-
-| Template | Font | Title / takeaway | Sources | Palette | Charts |
-|---|---|---|---|---|---|
-| Morgan Stanley (Crocs, Spring 2026) | Arial; takeaway in Arial Narrow bold, blue-gray | 22pt bold black / 12pt bold | 8pt, regular | navy 0F213F, teal 3AC3A4, blue 1D4FA3, gray A9B0B1 | no y-axis, labels above bars |
-| Goldman (BellRing) | Garamond | 20pt bold / 10pt bold | 8pt | red BF0B0E, EF3F43, slate 496272, orange F68D60 | no y-axis on bars (guide says 6 numbers, finished charts hide it), 10pt black |
-| Goldman (VSE) | Garamond | 20pt bold / 10pt bold | 8pt | navy 23336B, blue 215FA9, sky 5EABC5, gray 63787C | y-axis shown on its few bar charts, 10pt black |
-| Goldman (Warby Parker) | Garamond | bold title / 12pt bold | 8pt | navy 002060, blue 08A3E4, 00B0F0 | no written guide |
-
-Garamond previews: run `scripts/setup_fonts.py` once per session. It installs the bundled
-EB Garamond (open-source) and maps "Garamond" to it, so previews wrap text like PowerPoint.
-The builder measures Garamond text with the same font. Without it the preview falls back to a
-much wider serif and text looks like it overflows when it doesn't.
+`inspect_template.py` turns any template into a `profile.json` (font, sizes, palette, layouts,
+margins, spacing). Measured profiles for the SIBC templates are in `references/decks/profiles/`;
+the generic template and its profile are in `assets/templates/`. The style profile files list
+each known template's font, sizes and palette.
 
 ## 11. When the guide and the finished slides disagree
 
-Known cases: the Morgan Stanley guide says the takeaway is 10pt, but the finished Crocs slides
-use 12pt; the Goldman guide says sources are italic, but the finished VSE slides are not; the
-Goldman guide asks for 6 y-axis numbers, but 23 of 29 finished BellRing bar charts hide the
-axis.
-
 Default: **match the template's finished slides**, since that is what the team actually
 shipped and what reviewers saw. If the template has no finished slides, follow the written
-guide. Mention any conflict once in the final message so the user can overrule it.
+guide. Mention any conflict once in the final message so the user can overrule it. Known cases
+for the SIBC templates are listed in `styles/sibc.md`.
 
 ## 12. Density: fill the slide
 
