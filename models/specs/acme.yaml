@@ -1,0 +1,170 @@
+# Example model spec for scripts/model_build.py (illustrative company, not real data).
+# Build: python scripts/model_build.py models/specs/acme.yaml -o models/generated/ACME_Model.xlsx --recalc
+# Every number here becomes a blue input cell; see references/models/README.md for the layout.
+project: Project Anvil (illustrative)
+company: Acme Industrial Co.
+ticker: 'NYSE: ACME'
+team: [IB Slides example]
+disclaimer: Illustrative company and numbers, generated for testing. Not real data.
+last_fiscal_year_end: '2025-12-31'
+years: {actual: 5, forecast: 5}
+valuation_date: '2026-03-31'
+share_price: 45.0
+diluted_shares: 255.1
+price_source: Illustrative
+week52_high: 51.2
+week52_low: 38.6
+cases: [Street, Bull, Bear]
+segments:
+- name: Equipment
+  revenue: [1708.7, 1845.4, 1974.6, 2102.9, 2250.2]
+  growth:
+    street: [0.06, 0.055, 0.05, 0.045, 0.04]
+    bull: [0.08, 0.075, 0.07, 0.06, 0.05]
+    bear: [0.03, 0.03, 0.025, 0.025, 0.02]
+    notes: {street: 'Consensus: mid-single-digit equipment growth', bull: Share gains in heavy equipment, bear: Industrial slowdown in 2026-27}
+- name: Aftermarket Services
+  revenue: [1047.3, 1131.1, 1210.2, 1288.9, 1379.1]
+  growth:
+    street: [0.08, 0.08, 0.075, 0.07, 0.065]
+    bull: [0.1, 0.1, 0.09, 0.085, 0.08]
+    bear: [0.05, 0.05, 0.045, 0.04, 0.04]
+    notes: {street: 'Installed base grows, attach rates steady', bull: Service contracts on new digital platform, bear: Customers defer maintenance}
+historicals:
+  income_statement:
+    revenue: [2756.0, 2976.5, 3184.8, 3391.8, 3629.3]
+    cogs: [1598.5, 1726.4, 1847.2, 1967.3, 2105.0]
+    sga: [468.5, 506.0, 541.4, 576.6, 617.0]
+    rnd: [96.5, 104.2, 111.5, 118.7, 127.0]
+    interest_expense: [77.0, 73.2, 69.5, 66.0, 62.7]
+    interest_income: [7.0, 10.3, 13.8, 17.9, 22.2]
+    other_income: [0.0, 0.0, 0.0, 0.0, 0.0]
+    tax: [115.0, 127.0, 138.4, 149.8, 162.8]
+    diluted_shares: [261.0, 259.6, 258.4, 256.8, 255.1]
+  balance_sheet:
+    cash: [516.1, 688.2, 893.4, 1111.2, 1341.1]
+    accounts_receivable: [362.4, 391.4, 418.8, 446.1, 477.3]
+    inventory: [306.6, 331.1, 354.3, 377.3, 403.7]
+    other_current_assets: [82.7, 89.3, 95.5, 101.8, 108.9]
+    ppe: [826.0, 877.4, 932.9, 992.3, 1056.4]
+    goodwill_intangibles: [650.0, 650.0, 650.0, 650.0, 650.0]
+    other_noncurrent_assets: [156.0, 156.0, 156.0, 156.0, 156.0]
+    accounts_payable: [197.1, 212.8, 227.7, 242.5, 259.5]
+    accrued_liabilities: [151.0, 163.1, 174.5, 185.9, 198.9]
+    other_current_liabilities: [110.2, 119.1, 127.4, 135.7, 145.2]
+    debt: [1330.0, 1263.5, 1200.3, 1140.3, 1083.3]
+    other_noncurrent_liabilities: [130.0, 130.0, 130.0, 130.0, 130.0]
+    common_stock_apic: [553.1, 588.8, 627.0, 667.7, 711.3]
+    retained_earnings: [1175.7, 1453.3, 1761.3, 2079.7, 2412.5]
+    other_equity: [-747.3, -747.2, -747.3, -747.1, -747.3]
+  cash_flow:
+    capex: [124.0, 133.9, 143.3, 152.6, 163.3]
+    d_and_a: [78.0, 82.6, 87.7, 93.3, 99.2]
+    sbc: [33.1, 35.7, 38.2, 40.7, 43.6]
+    dividends: [101.9, 112.5, 122.7, 132.8, 144.3]
+    buybacks: [40, 60, 60, 80, 100]
+assumptions:
+  cogs_pct: {street: 0.578, bull: 0.57, bear: 0.59, note: Services mix lifts gross margin over time}
+  sga_pct: {street: 0.168, bull: 0.165, bear: 0.172}
+  rnd_pct: {street: 0.035, bull: 0.036, bear: 0.033}
+  tax_rate: {street: 0.22, bull: 0.215, bear: 0.225, note: Effective rate on pre-tax income}
+  ar_days: {street: 48, bull: 46, bear: 52}
+  inventory_days: {street: 70, bull: 66, bear: 75}
+  ap_days: {street: 45, bull: 46, bear: 43}
+  accrued_days: {street: 20, bull: 20, bear: 20}
+  other_ca_pct: 0.03
+  other_cl_pct: 0.04
+  capex_pct: {street: 0.045, bull: 0.048, bear: 0.04}
+  da_pct: {street: 0.1, bull: 0.1, bear: 0.1, note: D&A as % of beginning net PP&E}
+  sbc_pct: 0.012
+  payout_pct: 0.25
+  buybacks:
+    street: [100, 100, 120, 120, 140]
+    bull: [150, 150, 175, 175, 200]
+    bear: [50, 50, 50, 50, 50]
+  other_income: 0
+debt:
+  circularity: 1
+  min_cash: 300
+  cash_rate: 0.02
+  tranches:
+  - {name: Revolving Credit Facility, revolver: true, size: 500, balance: 0, rate: 0.065, note: 'SOFR + 225 bps, undrawn'}
+  - {name: Senior Notes, balance: 1083.3, original: 1400, rate: 0.055, amortization: 0.05, sweep: false, note: '5.5% notes, 5% annual amortization'}
+wacc: {risk_free: 0.042, market_risk_premium: 0.06, beta: 1.05, size_premium: 0.0, pre_tax_cost_of_debt: 0.055, tax_rate: 0.23, beta_source: 2-year weekly
+    beta vs. S&P 500 (illustrative)}
+dcf: {perpetual_growth: 0.025, exit_multiple: 12.0, mid_year: 1, gordon_weight: 0.5, tv_warning: 0.75}
+comps:
+  as_of: '2026-03-31'
+  source: Illustrative (use FactSet / CapIQ / Bloomberg)
+  peers:
+  - name: Peer Machinery A
+    ticker: PMA
+    price: 82.4
+    shares: 410.0
+    net_debt: 3100
+    revenue: [9800, 10400]
+    ebitda: [1900, 2050]
+    eps: 4.1
+  - name: Peer Machinery B
+    ticker: PMB
+    price: 61.0
+    shares: 220.0
+    net_debt: 900
+    revenue: [4200, 4450]
+    ebitda: [760, 820]
+    eps: 2.95
+  - name: Peer Services C
+    ticker: PSC
+    price: 120.5
+    shares: 95.0
+    net_debt: 1400
+    revenue: [3900, 4250]
+    ebitda: [820, 905]
+    eps: 5.6
+  - name: Peer Equipment D
+    ticker: PED
+    price: 33.8
+    shares: 300.0
+    net_debt: 2200
+    revenue: [6100, 6300]
+    ebitda: [980, 1030]
+    eps: 1.7
+  - name: Peer Equipment E
+    ticker: PEE
+    price: 47.2
+    shares: 180.0
+    net_debt: 600
+    revenue: [2900, 3080]
+    ebitda: [560, 600]
+    eps: 2.4
+  - name: Peer Industrial F
+    ticker: PIF
+    price: 95.0
+    shares: 150.0
+    net_debt: 2500
+    revenue: [7300, 7600]
+    ebitda: [1250, 1330]
+    eps: 4.8
+precedents:
+  source: Illustrative (use company filings and deal press releases)
+  deals:
+  - {date: '2025-06-30', target: Target One, acquirer: Buyer One, ev: 4200, revenue: 2600, ebitda: 360}
+  - {date: '2024-11-15', target: Target Two, acquirer: Sponsor Two, ev: 2900, revenue: 1500, ebitda: 250}
+  - {date: '2024-03-01', target: Target Three, acquirer: Buyer Three, ev: 7800, revenue: 4100, ebitda: 610}
+  - {date: '2023-09-12', target: Target Four, acquirer: Buyer Four, ev: 1650, revenue: 1200, ebitda: 150}
+  - {date: '2023-02-20', target: Target Five, acquirer: Sponsor Five, ev: 5300, revenue: 2800, ebitda: 420, status: Terminated 08/2023}
+  - {date: '2022-07-05', target: Target Six, acquirer: Buyer Six, ev: 3600, revenue: 2300, ebitda: 310}
+lbo:
+  premium: 0.30
+  fees: 0.02
+  min_cash: 200
+  exit_multiple: 12.0
+  target_irr_low: 0.20
+  target_irr_high: 0.25
+  tranches:
+  - {name: Term Loan B, multiple: 4.0, rate: 0.075, amortization: 0.01, sweep: 1, note: SOFR + 350 bps (illustrative)}
+  - {name: Senior Notes, multiple: 1.5, rate: 0.085, amortization: 0.0, sweep: 0}
+sotp:
+  parts:
+  - {name: Equipment, metric: EBITDA NTM, value: 560, multiples: [9.0, 10.5, 12.0], note: Peer machinery multiples}
+  - {name: Aftermarket Services, metric: EBITDA NTM, value: 394, multiples: [13.0, 15.0, 17.0], note: Peer service multiples}

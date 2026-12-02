@@ -215,6 +215,18 @@ The same skill builds and checks Excel models. Before any model work, read
 you are building (`operating-model.md`, `valuation.md`, `deals.md`) and `lessons.md`. Three real
 SIBC models are in `models/examples/` (TSMC standalone, Crocs + Wolverine merger, DraftKings JV).
 
+Build a model from a YAML (or JSON) spec. Examples: `models/specs/acme.yaml` (standalone: 3 statements,
+DCF, comps, precedents, LBO, sum of the parts, football field) and `models/specs/acme_widg_merger.yaml` (adds
+a target, synergies, accretion / dilution, sources and uses, pro forma ownership).
+
+```bash
+python <skill>/scripts/model_build.py spec.yaml -o Model.xlsx --recalc   # builds, recalculates, lists errors
+python <skill>/scripts/recalc.py Model.xlsx                              # recalculate any workbook headless
+```
+
+Copy an example spec and replace every number with sourced data; never invent historicals. Put the
+source of each assumption in its `note` (it lands in the notes column).
+
 Rules that never bend:
 - Live Excel formulas, never pasted results. Blue inputs, black same-sheet formulas, green links
   to other sheets.

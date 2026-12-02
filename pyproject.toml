@@ -24,6 +24,8 @@ ib-inspect-template = "inspect_template:main"
 ib-check-deck = "check_deck:main"
 ib-whitespace = "whitespace:main"
 ib-generic-template = "make_generic_template:main"
+ib-build-model = "model_build:main"
+ib-recalc = "recalc:main"
 
 # The scripts stay flat in scripts/ so the skill can use them by path.
 # Install with `pip install -e .` (editable) so the modules find assets/ and references/.
@@ -37,6 +39,11 @@ py-modules = [
     "whitespace",
     "setup_fonts",
     "make_generic_template",
+    "model_build",
+    "model_valuation",
+    "model_lbo",
+    "model_deals",
+    "recalc",
 ]
 
 [tool.pytest.ini_options]

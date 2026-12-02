@@ -13,3 +13,16 @@ Financial models the agent learns from and builds.
 These are public student models from Notre Dame SIBC projects.
 
 How they are built, and the patterns the agent follows, are written up in `references/models/`.
+
+## Generated examples (`generated/`)
+
+Built by `scripts/model_build.py` from the specs in `specs/` and recalculated with LibreOffice
+(zero formula errors, every check at zero). The company and numbers are illustrative, made up for
+testing.
+
+| File | Spec | What it shows |
+|---|---|---|
+| `ACME_Model.xlsx` | `specs/acme.yaml` | Standalone: 3 statements, schedules, WACC, DCF with sensitivities, comps, precedents, LBO, SOTP, football field |
+| `ACME_WIDG_Merger.xlsx` | `specs/acme_widg_merger.yaml` | Adds a target company, synergies, accretion / dilution, sources and uses, ownership, leverage, ROIC |
+
+Rebuild: `python scripts/model_build.py models/specs/acme.yaml -o models/generated/ACME_Model.xlsx --recalc`
