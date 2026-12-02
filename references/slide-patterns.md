@@ -57,7 +57,7 @@ d.stack(s, x1, w1, [dict(header='Company Snapshot', icons=[
     ('tennis', 'Roger Federer is a **co-owner and product partner**')]), ...])
 ```
 
-Short names are in `ICONS` in sibc_build.py (globe, store, growth, money, users, handshake,
+Short names are in `ICONS` in ib_build.py (globe, store, growth, money, users, handshake,
 building, bank, truck, target, idea, shield, leaf, cart, factory, plane, calendar, trophy,
 percent, scale, rocket, map, location, leader, mobile, running, box, gears, tag, pie, risk,
 check, ...). Any react-icons name such as 'FaPlane' also works. Icons render with node

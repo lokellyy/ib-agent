@@ -9,7 +9,7 @@ Usage: python density_scenarios.py <scripts_dir> <template.pptx> <profile.json> 
 import sys, os
 scripts, template, profile, out = sys.argv[1:5]
 sys.path.insert(0, scripts)
-import sibc_build
+import ib_build as sibc_build
 # Liberation Sans has Arial's metrics; on a machine without it, measure with Arial itself
 for bold, paths in {False: ['/System/Library/Fonts/Supplemental/Arial.ttf', 'C:/Windows/Fonts/arial.ttf'],
                     True: ['/System/Library/Fonts/Supplemental/Arial Bold.ttf', 'C:/Windows/Fonts/arialbd.ttf']}.items():

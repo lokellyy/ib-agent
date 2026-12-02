@@ -7,7 +7,7 @@ It started as a tool for Notre Dame SIBC (Student International Business Council
 ## What it does today (v1.1)
 
 - **Learns any template.** `inspect_template.py` reads a .pptx or .potx and pulls out its layouts, colors, fonts, margins, and spacing into a profile.
-- **Builds slides inside that template.** `sibc_build.py` has a `Deck` class with recipes for company overviews, football fields, stock charts, comps tables, DCF summaries, timelines, doughnut and bar charts, icon lists, and recommendation slides.
+- **Builds slides inside that template.** `ib_build.py` has a `Deck` class with recipes for company overviews, football fields, stock charts, comps tables, DCF summaries, timelines, doughnut and bar charts, icon lists, and recommendation slides.
 - **Checks the work.** `check_deck.py` flags house-style problems (takeaways, number formats, sources, fonts). `whitespace.py` measures empty space against real decks.
 - **Knows the style rules.** `references/house-style.md` and `references/slide-patterns.md` hold the writing, number, and chart rules, measured from real decks.
 

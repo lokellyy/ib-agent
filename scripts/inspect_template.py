@@ -8,7 +8,7 @@ Prints:
      templates keep their own style rules there). READ IT: it beats house defaults.
   2. Every layout with its placeholders, positions and default sizes.
   3. Fonts and colors actually used on existing slides.
-Writes a draft profile.json that sibc_build.py uses. Review and fix it by hand.
+Writes a draft profile.json that ib_build.py uses. Review and fix it by hand.
 """
 import sys, re, json, argparse, collections, shutil, tempfile, os, zipfile
 from pptx import Presentation

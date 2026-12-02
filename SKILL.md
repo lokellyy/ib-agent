@@ -1,15 +1,22 @@
 ---
-name: sibc-slides
-description: Build and edit PowerPoint slides and decks in the exact Notre Dame SIBC (Student International Business Council) house style, inside the partner firm's project template (Goldman Sachs, Morgan Stanley and other strategic advisory projects). Use this skill whenever someone mentions SIBC, a strategic advisory project deck, "SIBC format" or "SIBC style", or asks for slides, a deck, a company overview, football field, stock chart, comps, DCF or recommendation slide for an SIBC project, even if they don't say "skill" or "template". Also use it to restyle or check an existing SIBC deck against the house style.
+name: ib-slides
+description: Build investment banking slides, decks and the Excel financial models behind them. Makes pitch book and advisory slides (company overview, football field, stock chart, trading comps, precedents, DCF, sum-of-the-parts, sources and uses, pro forma ownership, sensitivity tables, recommendation) inside whatever firm template the user gives, in a measured house style, and builds 3-statement, DCF, comps and deal models with live formulas in bank formatting. Use it whenever someone asks for IB slides, a pitch book, a strategic advisory deck, a valuation or merger slide, or a financial model, and always for Notre Dame SIBC projects ("SIBC format", "SIBC style"), even if they don't say "skill" or "template". Also use it to restyle or check an existing deck or model.
 ---
 
-# SIBC Slides
+# IB Slides
 
-Makes slides that look like they came from the best past SIBC decks: the same slide anatomy,
-writing, number and chart rules every time, dressed in whichever partner firm's template the
-project uses. Five real SIBC decks are in `references/decks/`. The house favorites are
-**Crocadialed** (Morgan Stanley, Crocs/Wolverine) and **Deck_vFF** (Goldman, BellRing); when
-unsure, do what they do.
+Makes slides that look like a strong analyst built them: the same slide anatomy, writing, number
+and chart rules every time, dressed in whichever firm template the project uses. It also builds
+and checks the Excel models those slides come from (see "Financial models" below).
+
+**Style profiles.** The rules come in profiles. Pick one before building:
+- **SIBC** (`references/styles/sibc.md`): Notre Dame SIBC strategic advisory decks inside a
+  partner firm's template (Goldman Sachs, Morgan Stanley). Measured from five real SIBC decks in
+  `references/decks/`. The house favorites are **Crocadialed** (Morgan Stanley, Crocs/Wolverine)
+  and **Deck_vFF** (Goldman, BellRing); when unsure, do what they do. Use this profile for any
+  SIBC project.
+- **Generic IB** (`references/styles/generic-ib.md`): a clean bulge-bracket look for when the
+  user has no template and no SIBC project.
 
 Read these before building (they are short):
 - `references/house-style.md`: the rules. Always read.
@@ -23,7 +30,8 @@ Read these before building (they are short):
 Scripts (in `scripts/`):
 - `inspect_template.py`: reads a template, prints its hidden formatting guide, palette and
   layouts, writes a draft `profile.json`.
-- `sibc_build.py`: the builder library (`Deck` class). Builds slides inside the template.
+- `ib_build.py`: the builder library (`Deck` class). Builds slides inside the template.
+  (`sibc_build.py` is a shim so old build scripts keep working.)
 - `check_deck.py`: house-style checker for any deck.
 - `whitespace.py`: measures white space on rendered slides against past SIBC decks.
 - `setup_fonts.py`: run once per session so Garamond (Goldman) decks preview accurately.
@@ -33,15 +41,15 @@ Scripts (in `scripts/`):
 
 ### 1. Get the project template first
 
-Every SIBC project has its own template, and it carries the logos, fonts, colors, header and
-footer, and usually its own formatting guide. Before building anything, make sure you have it.
+Every project has its own template (every SIBC project does), and it carries the logos, fonts,
+colors, header and footer, and usually its own formatting guide. Before building anything, make sure you have it.
 
 - If a .pptx or .potx is attached, check whether it is the template (or a past deck from the
   same project, which works just as well). Ask if unclear.
 - If nothing is attached, ask which project this is for and ask them to upload that project's
   template or a past deck from it. Don't start building without it. If they truly have none,
-  offer to build with house defaults (Arial, navy and teal, 4:3) and say plainly it won't have
-  the partner firm's branding.
+  offer to build with the generic IB profile (`references/styles/generic-ib.md`) and say plainly
+  it won't have the firm's branding.
 
 ### 2. Read the template
 
@@ -53,7 +61,7 @@ python <skill>/scripts/inspect_template.py template.pptx --out profile.json
 ```
 
 Then open `profile.json` and fix it against what the script printed:
-- **Embedded formatting guide**: most SIBC templates hide one off the edge of the slide
+- **Embedded formatting guide**: most SIBC partner templates hide one off the edge of the slide
   master. Apply it: font, sizes, chart y-axis rule (`chart.y_axis`), number formats,
   italic sources (`source_italic`), speaker notes (`notes_required: true`).
 - **Palette**: `primary` is the darkest brand color, `secondary` the main accent. Order
@@ -112,7 +120,7 @@ Write a build script that imports the library:
 
 ```python
 import sys; sys.path.insert(0, '<skill>/scripts')
-from sibc_build import Deck
+from ib_build import Deck
 d = Deck('template.pptx', 'profile.json')          # keep_slides=(1, 2) keeps template slides
 s = d.content_slide('Title', 'One-sentence takeaway', sources=['Bloomberg', 'Company Filings'],
                     notes='Point of the slide and the number to remember.')
@@ -122,7 +130,7 @@ d.bullets(s, ['One of the **largest footwear retailers** in the U.S.'], x1, y, w
 d.save('Project_Deck.pptx', chartbook='Project_Deck_Charts.xlsx')
 ```
 
-**Fill the slide.** SIBC slides have almost no white space (house-style.md section 12). Build
+**Fill the slide.** Banker slides, and SIBC slides most of all, have almost no white space (house-style.md section 12). Build
 every column with `d.stack()` so text blocks size to their text and charts and tables stretch to
 the footer, and write to the content budgets in section 12. When `stack()` or `summary_rows()`
 warns about a gap, add substance (a bullet, a callout, a stat box, a takeaway box). Don't
@@ -190,10 +198,24 @@ Copy the deck and the chart book to `/mnt/user-data/outputs/` and present both f
 sentences: what's in the deck, any guide conflicts you resolved, and any "XX" data gaps or
 missing images. Nothing else.
 
-## Editing or checking an existing SIBC deck
+## Editing or checking an existing deck
 
 Run `inspect_template.py` on the deck itself (it doubles as its own template), then
 `check_deck.py` with that profile. Report issues grouped by type, then fix what the user wants
 fixed by editing the slide XML as the pptx skill describes, keeping the deck's own styling.
 Charts linked to someone's local Excel file (the checker flags them) can be rebuilt with
 `d.chart()` so the data travels with the deck.
+
+## Financial models
+
+The same skill builds and checks Excel models. Before any model work, read
+`references/models/README.md` and `references/models/architecture.md`, then the file for the part
+you are building (`operating-model.md`, `valuation.md`, `deals.md`) and `lessons.md`. Three real
+SIBC models are in `models/examples/` (TSMC standalone, Crocs + Wolverine merger, DraftKings JV).
+
+Rules that never bend:
+- Live Excel formulas, never pasted results. Blue inputs, black same-sheet formulas, green links
+  to other sheets.
+- Every forecast driver uses the 4-row case block wired to the case selector on `Master`.
+- Balance check and cash check in every forecast year, summed into one "Model checks" cell.
+- Recalculate the file headless (LibreOffice) and confirm zero formula errors before handing it over.
