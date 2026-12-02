@@ -1,0 +1,100 @@
+{
+  "template": "Deck_vFF.pptx",
+  "slide_w": 10.0,
+  "slide_h": 7.5,
+  "font": "Garamond",
+  "sizes": {
+    "title": 20.0,
+    "takeaway": 10.0,
+    "header": 12.0,
+    "body": 10.0,
+    "small": 8,
+    "source": 8.0,
+    "chart": 10.0
+  },
+  "bold": {
+    "title": true,
+    "takeaway": true,
+    "header": true
+  },
+  "role_style": {
+    "title": {},
+    "takeaway": {
+      "size": 10.0
+    },
+    "sources": {
+      "size": 8
+    }
+  },
+  "source_italic": true,
+  "palette": {
+    "primary": "BF0B0E",
+    "secondary": "EF3F43",
+    "accent": "496272",
+    "series": [
+      "BF0B0E",
+      "EF3F43",
+      "496272",
+      "F68D60",
+      "002A41",
+      "D0CECE"
+    ],
+    "light": "E7E6E6",
+    "text": "000000",
+    "takeaway": null,
+    "pair": [
+      "BF0B0E",
+      "496272"
+    ],
+    "estimate": "EF3F43"
+  },
+  "chart": {
+    "y_axis": false,
+    "y_ticks": 6,
+    "gridlines": false,
+    "shade_estimates": true,
+    "number_format": "#,##0.0;(#,##0.0)"
+  },
+  "margins": {
+    "left": 0.16,
+    "right": 0.16,
+    "top": 0.98,
+    "bottom": 6.83
+  },
+  "layouts": {
+    "content": "1:4_Title Slide",
+    "roles": {
+      "title": 1,
+      "takeaway": 2,
+      "sources": 10
+    },
+    "divider": null,
+    "title": "0:Title Slide"
+  },
+  "takeaway_box": null,
+  "date_tag": null,
+  "guide_text": "Formatting Guide\n\nSlide Name: Garamond 20pt bold\n\nTakeaway Box: Garamond 10pt bold\n\nTitles (Headers): Garamond 12pt bold \n\nGeneral Text: Garamond 10 pt\n\nSources: Garamond 8pt italic\n\nYears: Historical years ending in A, forward years ending in E (ex. 2023A, 2025E, etc.)\n\nBullets: no period\n\nNumbers: 1 decimal point, negative numbers formatted with parentheses, comma thousands separator\n\nGraphs: Black Text, 10pt, No grid lines, 1 decimal point on data labels, axis numbers should be in units (%, $, etc.), black x-axis line, 0.75pt, 6 y-axis numbers, no chart title (should be in header)\n\nUnits specified in header, ex. ($mm), ($bn), etc.",
+  "notes_required": false,
+  "dashed_box": {
+    "dash": "lgDash",
+    "width": 1.0,
+    "color": "BF0B0E"
+  },
+  "sources_pos": {
+    "x": 0.85,
+    "y": 7.05
+  },
+  "finished_slides": {
+    "source_italic": true
+  },
+  "_hand_fixes": [
+    "none needed: font Garamond, red palette, italic sources match finished slides"
+  ],
+  "module_styles": {
+    "company_overview": {
+      "key_financials": "table"
+    }
+  },
+  "bullet_space_after": 0.0,
+  "timeline_style": "line"
+}

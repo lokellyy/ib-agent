@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
+# Large originals stay local (see references/decks/README.md)
+references/decks/*.pptx
+references/decks/rendered/
+# Working output
+output/
+*.pptx.tmp
+~$*.pptx
+# Excel models: add on purpose with git add -f if you want them public
+models/**/*.xlsx
+!models/README.md

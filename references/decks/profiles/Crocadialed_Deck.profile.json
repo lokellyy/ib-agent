@@ -1,0 +1,102 @@
+{
+  "template": "Crocadialed_Deck.pptx",
+  "slide_w": 10.0,
+  "slide_h": 7.5,
+  "font": "Arial",
+  "sizes": {
+    "title": 22.0,
+    "takeaway": 10.0,
+    "header": 12.0,
+    "body": 10.0,
+    "small": 8,
+    "source": 8.0,
+    "chart": 9
+  },
+  "bold": {
+    "title": true,
+    "takeaway": true,
+    "header": true
+  },
+  "role_style": {
+    "title": {
+      "color": "000000"
+    },
+    "takeaway": {
+      "size": 12.0
+    },
+    "sources": {
+      "size": 8
+    }
+  },
+  "source_italic": false,
+  "palette": {
+    "primary": "002060",
+    "secondary": "3AC3A4",
+    "accent": "1D4FA3",
+    "series": [
+      "002060",
+      "3AC3A4",
+      "1D4FA3",
+      "A9B0B1",
+      "0F213F"
+    ],
+    "light": "E7E6E6",
+    "text": "000000",
+    "takeaway": null,
+    "pair": [
+      "002060",
+      "3AC3A4"
+    ],
+    "estimate": "1D4FA3"
+  },
+  "chart": {
+    "y_axis": false,
+    "y_ticks": 6,
+    "gridlines": false,
+    "shade_estimates": true,
+    "number_format": "#,##0.0;(#,##0.0);\"- -\""
+  },
+  "margins": {
+    "left": 0.25,
+    "right": 0.25,
+    "top": 1.28,
+    "bottom": 6.9
+  },
+  "layouts": {
+    "content": "0:2_Content w/Text",
+    "roles": {
+      "title": 11,
+      "date_tag": 12,
+      "takeaway": 10,
+      "sources": 13
+    },
+    "divider": "0:Section Divider",
+    "title": "0:Title"
+  },
+  "takeaway_box": null,
+  "date_tag": "SPRING 2026",
+  "guide_text": "Slide Title: Arial 22 \nPage #: Arial Narrow 10\nSubheading: Arial 12\nBody Text: Arial 8 \u2013 10\nTakeaway Box: Arial 10\nSources: Arial 6-8\n\nBullets, use default\n\nBold Title \nBold Subheadings \nDo not italicize the takeaway box \n\nPlease keep notes on the most important parts of each slide in the speaker notes\n\nOnly use text box outlines on most important details \n\nMake all zeros \u201c- -\u201d \n\nNo decimal places on dollar amounts, only one decimal on multiples \n\nEnsure graphs with timelines end on the month we are in\nNO Y-axis, and put the data label above bar",
+  "notes_required": true,
+  "dashed_box": {
+    "dash": "dash",
+    "width": 1.0,
+    "color": "000000"
+  },
+  "sources_pos": {
+    "x": 1.3,
+    "y": 7.1
+  },
+  "finished_slides": {
+    "source_italic": false
+  },
+  "_hand_fixes": [
+    "palette: inspector ranked teal first by fill count; Crocadialed charts/headers use navy 002060 as primary"
+  ],
+  "module_styles": {
+    "company_overview": {
+      "key_financials": "boxes"
+    }
+  },
+  "bullet_space_after": 6.0,
+  "timeline_style": "arrow"
+}
