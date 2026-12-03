@@ -1,13 +1,15 @@
 ---
-name: ib-slides
-description: Build investment banking slides, decks and the Excel financial models behind them. Makes pitch book and advisory slides (company overview, football field, stock chart, trading comps, precedents, DCF, sum-of-the-parts, sources and uses, pro forma ownership, sensitivity tables, recommendation) inside whatever firm template the user gives, in a measured house style, and builds 3-statement, DCF, comps and deal models with live formulas in bank formatting. Use it whenever someone asks for IB slides, a pitch book, a strategic advisory deck, a valuation or merger slide, or a financial model, and always for Notre Dame SIBC projects ("SIBC format", "SIBC style"), even if they don't say "skill" or "template". Also use it to restyle or check an existing deck or model.
+name: ib-agent
+description: IB Agent. Build investment banking decks and the Excel financial models behind them. Makes pitch book and advisory slides (company overview, football field, stock chart, trading comps, precedents, DCF, sum-of-the-parts, sources and uses, pro forma ownership, sensitivity tables, recommendation) inside whatever firm template the user gives, in a measured house style, and builds 3-statement, DCF, comps and deal models with live formulas in bank formatting. Use it whenever someone asks for IB slides, a pitch book, a strategic advisory deck, a valuation or merger slide, or a financial model, and always for Notre Dame SIBC projects ("SIBC format", "SIBC style"), even if they don't say "skill" or "template". Also use it to restyle or check an existing deck or model.
 ---
 
-# IB Slides
+# IB Agent
 
-Makes slides that look like a strong analyst built them: the same slide anatomy, writing, number
-and chart rules every time, dressed in whichever firm template the project uses. It also builds
-and checks the Excel models those slides come from (see "Financial models" below).
+Builds investment banking decks and the Excel financial models behind them, the way a strong
+analyst would. Models have live formulas, bank color coding and checks that tie out (see
+"Financial models" below). Slides follow the same anatomy, writing, number and chart rules every
+time, dressed in whichever firm template the project uses, and valuation slides read their numbers
+straight from the model.
 
 **Style profiles.** The rules come in profiles. Pick one before building:
 - **SIBC** (`references/styles/sibc.md`): Notre Dame SIBC strategic advisory decks inside a

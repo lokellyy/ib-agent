@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.1 (2026-12-02): IB Agent
+
+- Renamed the project to **IB Agent** (skill name `ib-agent`, package `ib-agent`) so the name covers
+  both decks and financial models. Nothing else changed; `ib_build.py` and the `sibc_build.py` shim
+  work as before.
+- README now shows real output: slides and a model sheet built from the example spec.
+
 ## v1.2 (2026-12-02): models, and slides built from them
 
 The skill is now `ib-slides`, a general investment banking agent for both decks and models. SIBC is

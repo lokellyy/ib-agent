@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ib-slides"
-version = "1.2.0"
-description = "An investment banking agent skill: pitch book slides in a measured house style and Excel models with live formulas."
+name = "ib-agent"
+version = "1.2.1"
+description = "IB Agent: an investment banking agent that builds pitch book decks and the Excel financial models behind them."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

@@ -1,8 +1,37 @@
-# IB Slides
+# IB Agent
 
-An AI agent skill for investment banking work: it builds the **Excel model** and the **pitch book slides** that come from it, the way a strong analyst would. Models have live formulas, bank color coding and checks that tie out. Slides follow a measured house style inside whatever firm template you give it, and every number on a valuation slide traces back to a model cell.
+**An investment banking agent for decks and financial models.** It builds the Excel model and the pitch book slides that come from it, the way a strong analyst would. Models have live formulas, bank color coding and checks that tie out. Slides follow a measured house style inside whatever firm template you give it, and every number on a valuation slide traces back to a model cell.
 
 It started as a tool for Notre Dame SIBC (Student International Business Council) strategic advisory projects, trained on five real SIBC decks and three real SIBC models. SIBC is now one style profile; a generic bank profile covers everything else.
+
+## See it
+
+Everything below was built by this repo from one short spec (`models/specs/acme.yaml`, an illustrative company), with no hand edits.
+
+**The model.** Live formulas in bank colors: blue inputs, black formulas, green links to other sheets. The active case comes from one switch on `Master`.
+
+![Income statement sheet from the generated model](docs/images/model-income-statement.png)
+
+**The slides.** Built by `model_slides.py`, which reads each number from the model above.
+
+| Football field | DCF summary |
+|---|---|
+| ![Football field slide](docs/images/slide-football-field.png) | ![DCF slide](docs/images/slide-dcf.png) |
+| **DCF sensitivity** | **Accretion / dilution** |
+| ![Sensitivity slide](docs/images/slide-sensitivity.png) | ![Accretion and dilution slide](docs/images/slide-accretion-dilution.png) |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[YAML spec<br/>historicals + assumptions] --> B[model_build.py<br/>Excel model, live formulas]
+    B --> C[recalc.py<br/>LibreOffice, zero errors]
+    C --> D[check_model.py<br/>colors, hard-codes, checks]
+    D --> E[model_slides.py<br/>valuation slides from the model]
+    T[Firm template .pptx] --> F[inspect_template.py<br/>style profile]
+    F --> E
+    E --> G[check_deck.py<br/>house style check]
+```
 
 ## What it does (v1.2)
 
@@ -18,7 +47,7 @@ It started as a tool for Notre Dame SIBC (Student International Business Council
 - **Builds valuation slides straight from a model.** `model_slides.py` reads a model by row label and makes the football field, DCF, sensitivity, comps, precedents, SOTP, sources and uses and accretion / dilution slides.
 - **Checks the work.** `check_deck.py` flags house-style problems (takeaways, number formats, sources, fonts). `whitespace.py` measures empty space against real decks.
 
-It is packaged as a Claude skill (`SKILL.md`), so an agent reads the rules, builds the model and the deck, and checks both.
+It is packaged as a Claude skill (`SKILL.md`, skill name `ib-agent`), so an agent reads the rules, builds the model and the deck, and checks both.
 
 ## Quick start
 
@@ -78,8 +107,20 @@ models/
   specs/                 example model specs (illustrative company)
   generated/             models built from those specs, recalculated
 assets/                  generic bank template, EB Garamond font
+docs/images/             README screenshots (built from models/specs/acme.yaml)
 tests/                   slide, model, checker and model-to-slide tests (run in CI)
 ```
+
+## Tech stack
+
+| Part | Tool |
+|---|---|
+| Language | Python 3.10+ |
+| Excel models | `openpyxl` (writes live formulas), LibreOffice headless (recalculation) |
+| Slides | `python-pptx`, `lxml`, `pillow` |
+| Specs | YAML or JSON (`pyyaml`) |
+| Agent | Claude skill (`SKILL.md`), works in Claude Code or claude.ai |
+| Tests and CI | `pytest`, GitHub Actions |
 
 ## Roadmap
 

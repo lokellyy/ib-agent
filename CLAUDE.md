@@ -1,4 +1,4 @@
-# CLAUDE.md: IB Slide Agent
+# CLAUDE.md: IB Agent
 
 Hand-off notes for Claude Code. Read this first.
 
