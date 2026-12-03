@@ -16,3 +16,6 @@ output/
 *.egg-info/
 build/
 dist/
+
+# Local notes for AI coding assistants
+CLAUDE.md
